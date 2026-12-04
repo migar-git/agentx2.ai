@@ -490,9 +490,9 @@ Improve performance, adoption, and outcomes.
 
 **Website:** https://agentx2.ai
 
-**Email:** hello@agentx2.ai
+**Email:** hello@aresmaxs.com
 
-**LinkedIn:** https://linkedin.com/company/agentx2
+**Operated by:** Aresmax LLC (https://aresmaxs.com)
 
 **Schedule a Consultation:** https://agentx2.ai/contact
 

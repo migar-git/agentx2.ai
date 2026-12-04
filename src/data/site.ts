@@ -22,11 +22,14 @@ export const SITE = {
   tagline: 'AI-Native Consulting. Autonomous Execution. Measurable Outcomes.',
   description:
     'AgentX2.ai designs, deploys, governs, and continuously optimizes enterprise AI systems — agentic AI, automation, data intelligence, and a managed AI workforce delivered as a subscription.',
-  email: 'hello@agentx2.ai',
+  // agentx2.ai has no MX record, so mail goes to the Aresmax LLC mailbox.
+  email: 'hello@aresmaxs.com',
+  operator: 'Aresmax LLC',
+  operatorUrl: 'https://aresmaxs.com',
   founded: 2026,
   social: [
-    { label: 'GitHub', href: 'https://github.com/', external: true },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/', external: true },
+    { label: 'GitHub', href: 'https://github.com/migar-git/agentx2.ai', external: true },
+    { label: 'X', href: 'https://x.com/aresmaxus', external: true },
   ] as NavLink[],
 };
 
@@ -77,7 +80,7 @@ export const FOOTER: FooterGroup[] = [
     links: [
       { label: 'Privacy', href: '/privacy/' },
       { label: 'Terms', href: '/terms/' },
-      { label: 'Security', href: 'https://github.com/', external: true },
+      { label: 'Security', href: 'https://github.com/migar-git/agentx2.ai/blob/main/SECURITY.md', external: true },
     ],
   },
 ];
