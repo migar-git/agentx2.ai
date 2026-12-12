@@ -6,6 +6,18 @@ adheres to [Semantic Versioning 2.0.0](https://semver.org/). All dates are UTC (
 
 ## [Unreleased]
 
+### Fixed (2026-12-04 site alignment)
+
+- **Contact address now reaches a mailbox.** `SITE.email` moves from `hello@agentx2.ai` (agentx2.ai
+  has no MX record, so mail bounced) to `hello@aresmaxs.com`; README and `openapi.yaml` contact match.
+- **Contact form no longer fakes success.** It had no backend and showed "request received" while
+  sending nothing. It now opens the visitor's mail app with the request filled in and says so.
+- **Placeholder links replaced.** Footer GitHub/LinkedIn pointed at bare `github.com` and
+  `linkedin.com`; Legal "Security" pointed at `github.com`. Now the repo, the Aresmax X account and
+  `SECURITY.md`.
+- **Operator named.** Footer, Terms and Privacy now state the site is operated by Aresmax LLC
+  (New York, NY), linking aresmaxs.com; Terms and Privacy dated 2026-12-04.
+
 ### Security
 
 - **Upgraded Astro 5.18.2 → 6.4.6** and `@astrojs/sitemap` → 3.7.3, resolving HIGH-severity advisories

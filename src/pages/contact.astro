@@ -77,7 +77,7 @@ import { SITE } from '../data/site';
   </section>
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ inbox: SITE.email }}>
   (function () {
     var form = document.getElementById('contactForm');
     var note = document.getElementById('formNote');
@@ -94,13 +94,20 @@ import { SITE } from '../data/site';
         (name.value.trim() ? email : name).focus();
         return;
       }
+      // Static site: no backend receives the form, so hand it to the visitor's mail app.
+      var company = form.querySelector('#company').value.trim();
+      var interestEl = form.querySelector('#interest');
+      var interest = interestEl.options[interestEl.selectedIndex].text;
+      var goal = form.querySelector('#message').value.trim();
+      var body = 'Name: ' + name.value.trim() + '\nEmail: ' + email.value.trim() +
+        '\nCompany: ' + company + '\nExploring: ' + interest + '\nGoal: ' + goal;
       if (window.ax2) {
-        window.ax2.track('lead_captured', { interest: (form.querySelector('#interest') || {}).value });
-        window.ax2.track('consultation_booked', {});
+        window.ax2.track('lead_captured', { interest: interestEl.value });
       }
+      window.location.href = 'mailto:' + inbox + '?subject=' + encodeURIComponent('Consultation request: ' + interest) +
+        '&body=' + encodeURIComponent(body);
       note.style.color = 'var(--success)';
-      note.textContent = 'Thanks — request received. We will reply within one business day.';
-      form.reset();
+      note.textContent = 'Your email app should open with your request. Press send there, or write to ' + inbox + '.';
     });
   })();
 </script>
